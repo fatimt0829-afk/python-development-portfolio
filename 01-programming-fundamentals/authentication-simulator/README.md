@@ -27,6 +27,12 @@ I developed this project independently as part of my progression in Python progr
 - User input processing
 - Program control flow
 
+## Interactive Demo
+
+[Launch browser demo](https://fatimt0829-afk.github.io/python-development-portfolio/) (requires GitHub Pages publishing).
+
+The demo runs the original v1.0.0 Python source using Pyodide in the browser. No Python installation is required. The browser interface was created with AI assistance and is separate from my independently developed Python implementation. Use only the fictional credentials below.
+
 ## Execution
 
 Run the program using:
