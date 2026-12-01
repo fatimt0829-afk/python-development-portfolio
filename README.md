@@ -1,35 +1,26 @@
-# python-development-portfolio
-Documenting my progression from Python programming fundamentals to cybersecurity automation through independently developed projects.
 # Python Development Portfolio
 
 ## Overview
 
-This repository documents my progression in Python programming as a Computer Information Systems student at Baruch College pursuing a concentration in cybersecurity.
+This repository documents my technical progression in Python as a Computer Information Systems student at Baruch College with a focus on cybersecurity.
 
-Through independent projects and practical programming exercises, I am developing foundational programming skills with the long-term goal of applying Python to cybersecurity and automation.
+Through independently developed projects, I aim to strengthen my programming proficiency and apply these skills to practical cybersecurity and automation challenges.
 
-## Technical Skills
+## Project Index
 
-- Variables and data types
-- Conditional statements
-- Iterative control flow
-- Input validation
-- String manipulation
-- Random number generation
+| Project | Version | Technical Focus |
+|---|---|---|
+| [Authentication Simulator](01-programming-fundamentals/authentication-simulator) | 1.0.0 | Credential validation and access control |
 
-## Learning Roadmap
+## Development Roadmap
 
-- [x] Programming fundamentals
-- [ ] Structured programming
-- [ ] Object-oriented programming
-- [ ] Data processing and file handling
-- [ ] Cybersecurity applications
-- [ ] Security automation
+- Programming fundamentals — In progress
+- Structured programming
+- Object-oriented programming
+- Data processing and file handling
+- Cybersecurity applications
+- Security automation
 
 ## Development Approach
 
-Original project implementations are preserved to document my progression in programming proficiency, problem-solving, and code quality.
-
-## Development Log
-
-Technical milestones and reflections are documented in the [Development Log](DEVELOPMENT_LOG.md).
+Projects are developed independently, reviewed for functionality, and maintained through version control. Earlier implementations are preserved to demonstrate technical growth, debugging capabilities, and improvements in code quality over time.
