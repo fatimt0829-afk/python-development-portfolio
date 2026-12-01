@@ -8,9 +8,11 @@ Through independently developed projects, I aim to strengthen my programming pro
 
 ## Project Index
 
-| Project | Version | Technical Focus |
-|---|---|---|
-| [Authentication Simulator](01-programming-fundamentals/authentication-simulator) | 1.0.0 | Credential validation and access control |
+| Project | Version | Technical Focus | Browser Demo |
+|---|---|---|---|
+| [Authentication Simulator](01-programming-fundamentals/authentication-simulator) | 1.0.0 | Credential validation and access control | [Launch demo](https://fatimt0829-afk.github.io/python-development-portfolio/) |
+
+The browser demo runs the original Python program using Pyodide and requires GitHub Pages publishing to be enabled. The separate browser interface was created with AI assistance.
 
 ## Development Roadmap
 
