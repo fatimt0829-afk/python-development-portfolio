@@ -4,8 +4,8 @@ print ("Authorized personnel only.")
 print ("Credentials are case sensitive.")
 fail = 0
 while True:
-    user = input ("Please enter your username.")
-    password = input ("Please enter your password.")
+    user = input ("Please enter your username:")
+    password = input ("Please enter your password:")
     if password == ("Secure123") and user == ("admin"):
             print ("[SUCCESS] Authentication successful.")
             print ("Access granted.")
