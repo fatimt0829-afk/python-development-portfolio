@@ -6,9 +6,9 @@
 
 ## Overview
 
-A command-line authentication simulator designed to demonstrate fundamental access control mechanisms, credential validation, and account lockout logic.
+I developed this project independently as part of my progression in Python programming. It is a command-line authentication simulator that demonstrates basic credential validation and access control.
 
-I developed this project independently as part of my progression in Python programming, emphasizing the application of foundational concepts to cybersecurity-related scenarios.
+Version 0.1 introduces username and password verification, failed login attempt tracking, and a simulated account lockout after three unsuccessful authentication attempts. As I develop my Python skills, I plan to expand the program with additional security features and improve its implementation.
 
 ## Features
 - Username and password validation
@@ -29,7 +29,7 @@ I developed this project independently as part of my progression in Python progr
 
 ## Interactive Demo
 
-[Launch browser demo](https://fatimt0829-afk.github.io/python-development-portfolio/) (requires GitHub Pages publishing).
+[Launch browser demo](https://fatimt0829-afk.github.io/python-development-portfolio/) 
 
 The demo runs the original v1.0.0 Python source using Pyodide in the browser. No Python installation is required. The browser interface was created with AI assistance and is separate from my independently developed Python implementation. Use only the fictional credentials below.
 
