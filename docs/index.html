@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication Simulator | Python Development Portfolio</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b1120;color:#e2e8f0}
+*{box-sizing:border-box}body{margin:0}main{max-width:820px;margin:0 auto;padding:48px 20px}
+a{color:#93c5fd}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.035em;margin:12px 0}p{line-height:1.6;color:#a9b8cc}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#93c5fd}
+.panel{border:1px solid #334155;border-radius:12px;overflow:hidden;background:#0f172a;margin:24px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#1e293b;border-bottom:1px solid #334155;font-size:13px}
+.terminal{padding:20px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.65}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:135px;margin:0 0 16px}
+form{display:flex;gap:8px;flex-wrap:wrap}label{flex-basis:100%;font-size:14px;color:#cbd5e1}
+input{flex:1;min-width:140px;background:#0b1120;border:1px solid #475569;padding:11px;color:inherit;border-radius:6px;font:inherit}
+button{cursor:pointer;border:1px solid #475569;border-radius:6px;padding:10px 14px;background:#1e293b;color:#f1f5f9;font:inherit}
+button[type=submit]{background:#2563eb;border-color:#2563eb}button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+.credentials{padding:16px;border:1px solid #334155;border-radius:8px;font-size:14px}
+code{color:#bfdbfe}footer{font-size:13px;color:#94a3b8;line-height:1.6}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Python Development Portfolio / Project 001</div>
+<h1>Authentication Simulator</h1>
+<p>Test credential validation, failed login attempts and simulated account lockout in a browser-based Python terminal.</p>
+<div class="credentials"><strong>Demo credentials</strong><br>Username: <code>admin</code> &nbsp; Password: <code>Secure123</code><br>Use fictional credentials only. Do not enter any real passwords.</div>
+<section class="panel" aria-label="Interactive Python terminal">
+<div class="bar"><span>authentication.py · v1.0.0</span><button id="restart" type="button" disabled>Restart session</button></div>
+<div class="terminal">
+<pre id="output" aria-live="polite">Loading Python runtime…</pre>
+<form id="entry" hidden>
+<label for="answer" id="prompt">Input</label>
+<input id="answer" autocomplete="off" spellcheck="false" required>
+<button type="submit">Submit</button>
+</form>
+<div id="status" role="status"></div>
+</div></section>
+<p><a href="https://github.com/fatimt0829-afk/python-development-portfolio/blob/63ceb8e7bf867d3a5c2b33a2f6abdcbb6cbb4b1b/01-programming-fundamentals/authentication-simulator/authentication.py">View original Python source</a> · <a href="https://github.com/fatimt0829-afk/python-development-portfolio/tree/main/01-programming-fundamentals/authentication-simulator">Project documentation</a></p>
+<footer>Educational simulation, not a real authentication service. Python executes locally in your browser using Pyodide. The demo replays submitted inputs to reproduce this version's terminal state; restarting clears the session. The browser interface was added with AI assistance and is separate from the independently written Python program.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script>
+const sourceURL="https://raw.githubusercontent.com/fatimt0829-afk/python-development-portfolio/63ceb8e7bf867d3a5c2b33a2f6abdcbb6cbb4b1b/01-programming-fundamentals/authentication-simulator/authentication.py";
+const output=document.querySelector("#output"),form=document.querySelector("#entry"),answer=document.querySelector("#answer"),promptLabel=document.querySelector("#prompt"),status=document.querySelector("#status"),restart=document.querySelector("#restart");
+let py, source, history=[];
+const runner=`import builtins, contextlib, io, json
+def run_demo(source, submitted):
+    class WaitingForInput(Exception):
+        pass
+    stream = io.StringIO()
+    position = 0
+    next_prompt = None
+    def demo_input(prompt=""):
+        nonlocal position, next_prompt
+        if position >= len(submitted):
+            next_prompt = prompt
+            raise WaitingForInput()
+        value = submitted[position]
+        position += 1
+        shown = "*" * len(value) if "password" in prompt.lower() else value
+        print(prompt + " " + shown)
+        return value
+    namespace = {"__name__": "__main__", "__builtins__": dict(vars(builtins), input=demo_input)}
+    with contextlib.redirect_stdout(stream):
+        try:
+            exec(compile(source, "authentication.py", "exec"), namespace)
+        except WaitingForInput:
+            pass
+    return json.dumps({"output": stream.getvalue(), "prompt": next_prompt})
+run_demo(_source, json.loads(_answers))
+`;
+function render(){
+  try{
+    py.globals.set("_source",source);
+    py.globals.set("_answers",JSON.stringify(history));
+    const state=JSON.parse(py.runPython(runner));
+    output.textContent=state.output;
+    form.hidden=state.prompt===null;
+    status.textContent=state.prompt===null?"Session ended. Restart to try again.":"";
+    if(state.prompt!==null){
+      promptLabel.textContent=state.prompt;
+      answer.type=state.prompt.toLowerCase().includes("password")?"password":"text";
+      answer.value=""; answer.focus();
+    }
+  }catch(error){form.hidden=true;status.textContent="The Python demo could not run. Please reload or view the source code.";}
+}
+form.addEventListener("submit",event=>{event.preventDefault();history.push(answer.value);answer.value="";render();});
+restart.addEventListener("click",()=>{history=[];render();});
+answer.removeAttribute("required");
+(async()=>{
+  try{
+    const response=await fetch(sourceURL);
+    if(!response.ok)throw new Error("Source unavailable");
+    source=await response.text();
+    py=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});
+    restart.disabled=false;render();
+  }catch(error){output.textContent="Unable to load Python or the source file. Please reload the page or run the project locally.";status.textContent="Demo unavailable.";}
+})();
+</script>
+</body></html>
