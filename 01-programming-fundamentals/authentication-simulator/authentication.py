@@ -4,9 +4,9 @@ print ("Authorized personnel only.")
 print ("Credentials can be found on the readme.")
 fail = 0
 while True:
-    user = input ("Please enter your username.").strip().capitalize()
+    user = input ("Please enter your username.")
     password = input ("Please enter your password.")
-    if password == ("Secure123") and user == (" Admin"):
+    if password == ("Secure123") and user == ("admin"):
             print ("[SUCCESS] Authentication successful.")
             print ("Access granted.")
             print ("Process terminated.")
