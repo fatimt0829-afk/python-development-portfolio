@@ -1,7 +1,7 @@
 print ("SECURE AUTHENTICATION PORTAL")
 print ("Welcome to the internal access system.")
 print ("Authorized personnel only.")
-print ("Credentials can be found on the readme.")
+print ("Credentials are case sensitive.")
 fail = 0
 while True:
     user = input ("Please enter your username.")
