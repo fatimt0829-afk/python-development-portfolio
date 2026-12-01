@@ -11,8 +11,9 @@ Through independently developed projects, I aim to strengthen my programming pro
 | Project | Version | Technical Focus | Browser Demo |
 |---|---|---|---|
 | [Authentication Simulator](01-programming-fundamentals/authentication-simulator) | 1.0.0 | Credential validation and access control | [Launch demo](https://fatimt0829-afk.github.io/python-development-portfolio/) |
+| [Role-Based Access Control Simulator](01-programming-fundamentals/rbac-simulator) | 0.1.0 | Multi-user authentication, role-based authorization, IAM | [Launch demo](https://fatimt0829-afk.github.io/python-development-portfolio/rbac/) |
 
-The browser demo runs the original Python program using Pyodide and requires GitHub Pages publishing to be enabled. The separate browser interface was created with AI assistance.
+The browser demos execute the original Python scripts using Pyodide. The separate browser interfaces were created with AI assistance.
 
 ## Development Roadmap
 
